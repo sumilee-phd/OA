@@ -10,7 +10,7 @@
 | 실습 파일 | `/files/` | 2권 10~16장 실습 파일 45개와 전체 묶음 ZIP, 확인값(SHA-256 앞 8자리) |
 | 정오표 | `/errata/` | 1권·2권·웹앱 정오 사항 |
 | 자주 묻는 질문 | `/faq/` | 16문항, 답마다 근거 절 번호 |
-| 영상 | `/videos/` | 장·절 단위 영상 목록 |
+| 영상 | `/videos/` | 장·절 단위 영상 목록. 공개 영상이 없는 동안 메뉴·소개 문구에서 뺀다(2026-12-10, 인쇄물에 영상을 약속하지 않기로 결정) |
 | 오류 제보 | `/report/` | 제보 양식으로 연결(GitHub 이슈 양식, 구글 폼으로 바꿀 수 있음) |
 
 관련 웹앱: 필기 CBT https://sumilee-phd.github.io/OA-cbt/ · 실기 시뮬레이터 https://sumilee-phd.github.io/OA-sim/
@@ -18,7 +18,7 @@
 ## 고치는 법
 
 - 정오 사항: `data/errata.json`의 `items`에 `{page, where, wrong, right, date}`를 추가합니다.
-- 영상: `data/videos.json`의 `items`에 `{section, title, url, length}`를 추가합니다.
+- 영상: `data/videos.json`의 `items`에 `{section, title, url, length}`를 추가합니다. 첫 영상을 넣고 다시 만들면 메뉴와 홈 소개 문구에 「영상」이 다시 들어갑니다.
 - FAQ: `data/faq.json`. 답은 교재 원고의 사실만 쓰고 `ref`에 근거 절을 적습니다.
 - 제보 버튼 목적지: `data/config.json`의 `report_url`·`report_label`.
 

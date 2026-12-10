@@ -30,7 +30,11 @@ from make_appendix import DESC, ORDER  # noqa: E402
 CFG = json.load(io.open(os.path.join(SITE, "data", "config.json"), encoding="utf-8"))
 BASE = CFG["base_url"].rstrip("/") + "/"
 E = html.escape
-NAV = [("", "홈"), ("files/", "실습 파일"), ("errata/", "정오표"), ("faq/", "자주 묻는 질문"), ("videos/", "영상"), ("report/", "오류 제보")]
+# 영상 메뉴·소개 문구는 공개된 영상이 있을 때만 넣는다(2026-12-10 결정: 인쇄물에 영상을 약속하지 않음).
+# /videos/ 쪽은 주소를 지키려고 계속 만든다. data/videos.json 에 첫 영상을 넣으면 메뉴가 다시 나타난다.
+VIDEOS = json.load(io.open(os.path.join(SITE, "data", "videos.json"), encoding="utf-8"))["items"]
+NAV = ([("", "홈"), ("files/", "실습 파일"), ("errata/", "정오표"), ("faq/", "자주 묻는 질문")]
+       + ([("videos/", "영상")] if VIDEOS else []) + [("report/", "오류 제보")])
 FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>'
 
 
@@ -249,9 +253,9 @@ def home_page(n_files, n_faq, zkb):
 <h1>사무자동화산업기사</h1>
 <span class="vol">교재 지원</span><br>
 <span class="slogan"><span>1권 필기 · 2권 실기 · 출제기준 2026–2028</span></span>
-<p class="lead">『2027 사무자동화산업기사』의 실습 파일, 정오표, 자주 묻는 질문, 영상, 오류 제보를 한곳에 모았습니다. 필기 CBT와 실기 시뮬레이터는 로그인 없이 무료로 씁니다.</p>
+<p class="lead">『2027 사무자동화산업기사』의 실습 파일, 정오표, 자주 묻는 질문, {'영상, ' if VIDEOS else ''}오류 제보를 한곳에 모았습니다. 필기 CBT와 실기 시뮬레이터는 로그인 없이 무료로 씁니다.</p>
 <div class="pills">
-<a class="pill purple" href="{E(cbt)}"><span class="k">필기</span>필기 CBT<span class="r">320문항</span></a>
+<a class="pill purple" href="{E(cbt)}"><span class="k">필기</span>필기 CBT<span class="r">328문항</span></a>
 <a class="pill green" href="{E(sim)}"><span class="k">실기</span>실기 시뮬레이터<span class="r">Office 없이</span></a>
 <a class="pill blue" href="files/"><span class="k">파일</span>실습 파일<span class="r">{n_files}개</span></a>
 <a class="pill red" href="errata/"><span class="k">정오</span>정오표<span class="r">판·쇄별</span></a>
@@ -280,7 +284,8 @@ def home_page(n_files, n_faq, zkb):
 <div class="box key"><span class="lab">주소</span><p>이 페이지의 주소 <span class="num">{E(BASE)}</span>는 교재에 인쇄되는 고정 주소입니다. 교재의 QR 코드는 이 주소로 연결됩니다.</p></div>
 </section>
 </div></main>"""
-    return page("", "사무자동화산업기사 교재 지원", body, "2027 사무자동화산업기사 1권 필기·2권 실기 교재 지원: 실습 파일, 정오표, FAQ, 영상, 오류 제보, 필기 CBT, 실기 시뮬레이터")
+    return page("", "사무자동화산업기사 교재 지원", body, "2027 사무자동화산업기사 1권 필기·2권 실기 교재 지원: 실습 파일, 정오표, FAQ, "
+                + ("영상, " if VIDEOS else "") + "오류 제보, 필기 CBT, 실기 시뮬레이터")
 
 
 def assets():
