@@ -15,17 +15,17 @@
    "ch": "10장",
    "desc": "계산 열·집계 행·정렬·혼합 그래프·인쇄 설정을 마친 작업표",
    "kb": 16,
-   "sha8": "fd99b2ee",
-   "sha": "fd99b2eef5d1ce22a537c665745a9851873162b33005e3b0f92bba50b557708a"
+   "sha8": "045e886d",
+   "sha": "045e886d8276f4eafc73f77bbc6ce80e67020caf30f72c853adba6a192bebf0f"
   },
   {
    "folder": "ch10",
    "name": "ch10_출력견본.pdf",
    "ch": "10장",
    "desc": "작업표와 그래프 1매(A4)",
-   "kb": 87,
-   "sha8": "4f0ce4e1",
-   "sha": "4f0ce4e1a7931f224eac710f713aa825fe21ff3ea36014e6bc31e9f59a43bab9"
+   "kb": 69,
+   "sha8": "fc444c01",
+   "sha": "fc444c010b9fef61df550ad5390e2a52e14a498c136ecf46aea51dc568092b28"
   },
   {
    "folder": "ch11",
@@ -33,8 +33,8 @@
    "ch": "11장",
    "desc": "10장 완성 파일과 같음",
    "kb": 16,
-   "sha8": "fd99b2ee",
-   "sha": "fd99b2eef5d1ce22a537c665745a9851873162b33005e3b0f92bba50b557708a"
+   "sha8": "045e886d",
+   "sha": "045e886d8276f4eafc73f77bbc6ce80e67020caf30f72c853adba6a192bebf0f"
   },
   {
    "folder": "ch11",
@@ -42,8 +42,8 @@
    "ch": "11장",
    "desc": "피벗 시트에 조정1·조정2 피벗테이블",
    "kb": 25,
-   "sha8": "36aa15f1",
-   "sha": "36aa15f136347c5034e668ff34353462eb5a3560a6a840b2c0b16b725b028e95"
+   "sha8": "cb389b96",
+   "sha": "cb389b9697b6298b36ac60d081304e718d7535f6987d6e1851042a96ac3a43ef"
   },
   {
    "folder": "ch11",
@@ -203,9 +203,9 @@
    "name": "mock1_완성.xlsx",
    "ch": "세트 1",
    "desc": "작업표·그래프·피벗 두 상태",
-   "kb": 25,
-   "sha8": "415d48e0",
-   "sha": "415d48e0f9ce4c466d7abcc222878c37f0d7cf1eaa975bd3bd01999f8db95d96"
+   "kb": 24,
+   "sha8": "bd675638",
+   "sha": "bd675638f1a5562a3f71895e0d714f19b8a461cf738d3227e75d4df0dbbcc9c7"
   },
   {
    "folder": "ch16",
@@ -258,8 +258,8 @@
    "ch": "세트 2",
    "desc": "작업표·그래프·피벗 두 상태",
    "kb": 24,
-   "sha8": "1bbb378b",
-   "sha": "1bbb378b0f651e32130dba59196703b4da17741097783edb446eafafdf7f4d96"
+   "sha8": "2f9b838a",
+   "sha": "2f9b838a77d0c8e8871a6141ee04012fe014e491d21ad9eee53750955cf19126"
   },
   {
    "folder": "ch16",
@@ -312,8 +312,8 @@
    "ch": "세트 3",
    "desc": "작업표·그래프·피벗 두 상태",
    "kb": 24,
-   "sha8": "8331e498",
-   "sha": "8331e4988d70014d9091d1646e985231b233e08ce24365ee033600a98f6ba32c"
+   "sha8": "c0cd46ce",
+   "sha": "c0cd46ce8fbf996acc5dcfe2cbaa1cad8b64147b46df9052fca62b639c11bb6c"
   },
   {
    "folder": "ch16",
@@ -366,8 +366,8 @@
    "ch": "세트 4",
    "desc": "작업표·그래프·피벗 두 상태",
    "kb": 24,
-   "sha8": "61b27f7d",
-   "sha": "61b27f7d0e7725dfb785ef89e01ac1cd89b218e8795198995f62fa50eb2373b8"
+   "sha8": "1a5bb1a4",
+   "sha": "1a5bb1a4948609a29d16f6f9bc90e516089b41a2bfc3d19a1ebe4af31a947aaa"
   },
   {
    "folder": "ch16",
@@ -375,8 +375,8 @@
    "ch": "세트 1",
    "desc": "5매 견본(작업표·피벗·조회화면·보고서·유인물)",
    "kb": 604,
-   "sha8": "5a65729f",
-   "sha": "5a65729f36ae1aaafa841ea22bb4da06d63cfe432017fe0811c8bad17e9f9139"
+   "sha8": "f5698d9e",
+   "sha": "f5698d9e1327a745f6c7522f73b0770a7d44a3b078b70889abfe58b42af9fa5f"
   },
   {
    "folder": "ch16",
@@ -384,8 +384,8 @@
    "ch": "세트 2",
    "desc": "5매 견본",
    "kb": 497,
-   "sha8": "e1c88b00",
-   "sha": "e1c88b003beaeb354978ed1dc7e0b35c0b20d9df1cc697ee28962b94899bb647"
+   "sha8": "6d106f9b",
+   "sha": "6d106f9bb775e1afe15908e5d939dcd044e1b04a625c81b5ceff55f9c221d3ec"
   },
   {
    "folder": "ch16",
@@ -393,8 +393,8 @@
    "ch": "세트 3",
    "desc": "5매 견본",
    "kb": 496,
-   "sha8": "dfd5b8ae",
-   "sha": "dfd5b8ae5c1389cbdb1e80a00c20f17f8aed8c8ef23a5fe17e4141ce35e0657f"
+   "sha8": "4ea9a5c2",
+   "sha": "4ea9a5c2a81e4fc39441c7187ba92b97c353f9b54265e408afaf8adb4d06a3b1"
   },
   {
    "folder": "ch16",
@@ -402,13 +402,13 @@
    "ch": "세트 4",
    "desc": "5매 견본",
    "kb": 606,
-   "sha8": "da78d90c",
-   "sha": "da78d90c877daccb17c40226403f8dc40f813f5d3462283725fb2940b6b85c0a"
+   "sha8": "85658ac1",
+   "sha": "85658ac1c385782e1767c25cd311d4e9f4f0febb2c588e64e8a63b812d3e6cdd"
   }
  ],
  "zip": {
   "name": "사무자동화산업기사_실습파일_45개.zip",
-  "kb": 3313,
-  "sha8": "e7166591"
+  "kb": 3305,
+  "sha8": "539894d4"
  }
 }
