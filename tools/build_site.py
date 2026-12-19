@@ -4,9 +4,10 @@
 python tools/build_site.py
   1) 90_자산/실습파일/ 의 45개 파일을 files/ 아래로 복사하고 크기·SHA-256 앞 8자리를 계산한다.
   2) 2권 부록 a2_파일목록.md 의 확인값과 대조해 불일치를 출력한다(불일치가 있으면 종료 코드 1).
-  3) 전체 묶음 zip 을 만들고, data/faq.json·errata.json·videos.json·config.json 으로 6개 쪽을 만든다.
+  3) 전체 묶음 zip 을 만들고, data/faq.json·errata.json·videos.json·config.json 으로 쪽을 만든다.
+     공부 방법·따라 치기 2개 쪽은 practice_pages.py 가 data/study.json·type_cards.txt 로 만든다(2026-12-19).
   4) 표지 축소판과 QR 그림을 assets/ 에 둔다.
-쪽 주소는 교재 QR 이 가리키므로 바꾸지 않는다: / · /files/ · /errata/ · /faq/ · /videos/ · /report/
+쪽 주소는 교재 QR 이 가리키므로 바꾸지 않는다: / · /files/ · /errata/ · /faq/ · /videos/ · /report/ · /study/ · /type/
 """
 import hashlib
 import html
@@ -26,6 +27,7 @@ SRC_FILES = os.path.join(ASSET, "실습파일")
 A2 = os.path.join(ROOT, "20_원고", "2권", "a2_파일목록.md")
 sys.path.insert(0, os.path.join(ASSET, "그림", "appendix"))
 from make_appendix import DESC, ORDER  # noqa: E402
+import practice_pages  # noqa: E402
 
 CFG = json.load(io.open(os.path.join(SITE, "data", "config.json"), encoding="utf-8"))
 BASE = CFG["base_url"].rstrip("/") + "/"
@@ -33,7 +35,7 @@ E = html.escape
 # 영상 메뉴·소개 문구는 공개된 영상이 있을 때만 넣는다(2026-12-10 결정: 인쇄물에 영상을 약속하지 않음).
 # /videos/ 쪽은 주소를 지키려고 계속 만든다. data/videos.json 에 첫 영상을 넣으면 메뉴가 다시 나타난다.
 VIDEOS = json.load(io.open(os.path.join(SITE, "data", "videos.json"), encoding="utf-8"))["items"]
-NAV = ([("", "홈"), ("files/", "실습 파일"), ("errata/", "정오표"), ("faq/", "자주 묻는 질문")]
+NAV = ([("", "홈"), ("study/", "공부 방법"), ("type/", "따라 치기"), ("files/", "실습 파일"), ("errata/", "정오표"), ("faq/", "자주 묻는 질문")]
        + ([("videos/", "영상")] if VIDEOS else []) + [("report/", "오류 제보")])
 FONT = '<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css" crossorigin>'
 
@@ -46,7 +48,7 @@ def sha(p):
     return h.hexdigest()
 
 
-def page(rel, title, body, desc):
+def page(rel, title, body, desc, head=""):
     depth = rel.count("/")
     up = "../" * depth
     cur = rel
@@ -59,7 +61,7 @@ def page(rel, title, body, desc):
 <title>{E(title)}</title>
 <meta name="description" content="{E(desc)}">
 {FONT}
-<link rel="stylesheet" href="{up}assets/site.css">
+<link rel="stylesheet" href="{up}assets/site.css">{head}
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -245,7 +247,7 @@ def report_page():
 
 
 # ---------------------------------------------------------------- 홈
-def home_page(n_files, n_faq, zkb):
+def home_page(n_files, n_faq, zkb, n_cards):
     cbt, sim = CFG["cbt_url"], CFG["sim_url"]
     body = f"""<section class="hero"><div class="wrap">
 <div>
@@ -253,12 +255,14 @@ def home_page(n_files, n_faq, zkb):
 <h1>사무자동화산업기사</h1>
 <span class="vol">교재 지원</span><br>
 <span class="slogan"><span>1권 필기 · 2권 실기 · 출제기준 2026–2028</span></span>
-<p class="lead">『2027 사무자동화산업기사』의 실습 파일, 정오표, 자주 묻는 질문, {'영상, ' if VIDEOS else ''}오류 제보를 한곳에 모았습니다. 필기 CBT와 실기 시뮬레이터는 로그인 없이 무료로 씁니다.</p>
+<p class="lead">『2027 사무자동화산업기사』의 공부 방법, 따라 치기, 실습 파일, 정오표, {'영상, ' if VIDEOS else ''}자주 묻는 질문을 한곳에 모았습니다. 필기 CBT와 실기 시뮬레이터는 로그인 없이 무료로 씁니다.</p>
 <div class="pills">
+<a class="pill black" href="study/"><span class="k">시작</span>공부 방법<span class="r">3시간~한 달</span></a>
+<a class="pill red" href="type/"><span class="k">연습</span>따라 치기<span class="r">{n_cards}장</span></a>
 <a class="pill purple" href="{E(cbt)}"><span class="k">필기</span>필기 CBT<span class="r">328문항</span></a>
 <a class="pill green" href="{E(sim)}"><span class="k">실기</span>실기 시뮬레이터<span class="r">Office 없이</span></a>
 <a class="pill blue" href="files/"><span class="k">파일</span>실습 파일<span class="r">{n_files}개</span></a>
-<a class="pill red" href="errata/"><span class="k">정오</span>정오표<span class="r">판·쇄별</span></a>
+<a class="pill black" href="errata/"><span class="k">정오</span>정오표<span class="r">판·쇄별</span></a>
 </div>
 </div>
 <div class="covers">
@@ -270,6 +274,8 @@ def home_page(n_files, n_faq, zkb):
 <section class="sec">
 <div class="sec-h"><span class="no">01</span><h2>바로 가기</h2></div>
 <div class="cards">
+<a class="card" href="study/"><span class="chip">STUDY</span><h3>공부 방법</h3><p>3시간, 1일, 3일, 7일, 한 달 코스. 25분 묶음을 순서대로 표시하고 문항과 과제로 연결합니다.</p></a>
+<a class="card" href="type/"><span class="chip">TYPE</span><h3>따라 치기 {n_cards}장</h3><p>용어, Excel 수식, SQL 문, 단축키를 보고 친 뒤 가리고 칩니다.</p></a>
 <a class="card" href="files/"><span class="chip">FILES</span><h3>실습 파일 {n_files}개</h3><p>2권 10~16장 시작·완성 파일, 출력 견본, 모의평가 4세트. 전체 묶음 {zkb:,} KB.</p></a>
 <a class="card" href="errata/"><span class="chip">ERRATA</span><h3>정오표</h3><p>교재 본문과 두 웹앱에서 확인된 오류와 바른 내용.</p></a>
 <a class="card" href="faq/"><span class="chip">FAQ</span><h3>자주 묻는 질문 {n_faq}문항</h3><p>합격 기준, 실격 항목, 출력 5매 순서, 피벗 두 상태 인쇄, 시험장 Office 버전.</p></a>
@@ -284,7 +290,7 @@ def home_page(n_files, n_faq, zkb):
 <div class="box key"><span class="lab">주소</span><p>이 페이지의 주소 <span class="num">{E(BASE)}</span>는 교재에 인쇄되는 고정 주소입니다. 교재의 QR 코드는 이 주소로 연결됩니다.</p></div>
 </section>
 </div></main>"""
-    return page("", "사무자동화산업기사 교재 지원", body, "2027 사무자동화산업기사 1권 필기·2권 실기 교재 지원: 실습 파일, 정오표, FAQ, "
+    return page("", "사무자동화산업기사 교재 지원", body, "2027 사무자동화산업기사 1권 필기·2권 실기 교재 지원: 공부 방법, 따라 치기, 실습 파일, 정오표, FAQ, "
                 + ("영상, " if VIDEOS else "") + "오류 제보, 필기 CBT, 실기 시뮬레이터")
 
 
@@ -314,7 +320,9 @@ def main():
     pages = {"files/": files_page(rows, zname, zkb), "errata/": errata_page(), "videos/": videos_page(), "report/": report_page()}
     faq_html, n_faq = faq_page()
     pages["faq/"] = faq_html
-    pages[""] = home_page(len(rows), n_faq, zkb)
+    pages["study/"] = practice_pages.study_page(page, band, CFG)
+    pages["type/"], n_cards = practice_pages.type_page(page, band)
+    pages[""] = home_page(len(rows), n_faq, zkb, n_cards)
     for rel, text in pages.items():
         d = os.path.join(SITE, rel)
         os.makedirs(d, exist_ok=True)

@@ -105,7 +105,7 @@ tr.grp td { background: var(--burgundy10); font-weight: 800; color: var(--burgun
 .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 .card { background: var(--paper); border: 1px solid var(--gray15); border-top: 5px solid var(--burgundy); padding: 18px 20px; text-decoration: none; color: var(--ink); display: block; }
 .card:hover { border-top-color: var(--blue); color: var(--ink); }
-.card .chip { display: inline-block; border: 2px solid var(--burgundy); color: var(--burgundy); font-size: 13px; font-weight: 800; padding: 0 8px; letter-spacing: 0.03em; }
+.card .chip { display: inline-block; border: 2px solid var(--burgundy); color: var(--burgundy); font-size: 14px; font-weight: 800; padding: 0 8px; letter-spacing: 0.03em; }
 .card h3 { font-size: 20px; font-weight: 800; margin-top: 10px; }
 .card p { margin-top: 6px; color: var(--gray70); font-size: 15px; }
 
