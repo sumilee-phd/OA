@@ -1,6 +1,6 @@
 {
   "_note": "items 에 {page, where, wrong, right, date} 를 추가한 뒤 build_site.py 를 다시 실행한다.",
-  "updated": "2026-11-12",
+  "updated": "2026-12-23",
   "volumes": [
     {"title": "1권 필기", "edition": "2027년판 1쇄", "items": []},
     {"title": "2권 실기", "edition": "2027년판 1쇄", "items": []},

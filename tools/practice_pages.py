@@ -141,7 +141,7 @@ def study_page(page, band, cfg):
     trows = "".join(f'<tr><td>{E(r[2])}</td><td class="num">{r[3]}</td><td class="num">{E(r[4])}</td></tr>' for r in time_rows())
 
     body = f"""<main><div class="wrap">
-{band('STUDY', '공부 방법', '남은 기간별 코스 · 25분 단위 묶음')}
+{band('STUDY', '공부 방법', '남은 기간별 코스 · 15~120분 묶음')}
 <div class="page-intro"><p>필기와 실기 학습을 3시간부터 한 달까지 5개 코스로 나눴습니다. 코스를 고르면 지금 할 묶음 1개와 문항·과제 링크를 표시합니다.</p><p class="resume" id="s-resume" hidden></p></div>
 <noscript><div class="box warn"><span class="lab">안내</span><p>코스 화면은 자바스크립트를 켠 브라우저에서 열립니다. 아래 학습 방법과 시험 일정은 그대로 볼 수 있습니다.</p></div></noscript>
 <section class="sec" id="course">
@@ -207,7 +207,7 @@ def study_page(page, band, cfg):
 <script src="{asset('practice.js')}"></script>
 <script src="{asset('study.js')}"></script>"""
     return page("study/", "공부 방법 - 사무자동화산업기사 교재 지원", body,
-                "사무자동화산업기사 필기·실기 공부 방법: 3시간, 1일, 3일, 7일, 한 달 코스와 25분 학습 묶음, 2027년 시험 일정",
+                "사무자동화산업기사 필기·실기 공부 방법: 3시간, 1일, 3일, 7일, 한 달 코스와 15~120분 학습 묶음, 2027년 시험 일정",
                 head=f'<link rel="stylesheet" href="{asset("practice.css")}">')
 
 
