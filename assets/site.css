@@ -46,6 +46,8 @@ code { font-family: Consolas, D2Coding, "Cascadia Mono", monospace; font-size: 1
   padding: 7px 18px; transform: skewX(-8deg); }
 .hero .slogan span { display: inline-block; transform: skewX(8deg); }
 .hero .lead { margin-top: 16px; font-size: 17px; max-width: 34em; }
+.hero .wrap.nocover { grid-template-columns: 1fr; }
+@media (min-width: 900px) { .hero .wrap.nocover .pills { grid-template-columns: repeat(3, 1fr); } }
 .covers { display: flex; gap: 14px; justify-content: center; }
 .covers img { width: 46%; max-width: 210px; height: auto; border: 3px solid var(--ink); box-shadow: 6px 6px 0 var(--ink); background: #fff; }
 

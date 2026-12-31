@@ -30,6 +30,7 @@ from make_appendix import DESC, ORDER  # noqa: E402
 import practice_pages  # noqa: E402
 
 CFG = json.load(io.open(os.path.join(SITE, "data", "config.json"), encoding="utf-8"))
+SHOW_COVERS = CFG.get("show_covers", True)   # 12/31 교재 출간 전 집중학습용으로 첫 화면 표지 숨김(config.json 에서 true 로 바꾸면 복원)
 BASE = CFG["base_url"].rstrip("/") + "/"
 E = html.escape
 # 영상 메뉴·소개 문구는 공개된 영상이 있을 때만 넣는다(2026-12-10 결정: 인쇄물에 영상을 약속하지 않음).
@@ -249,7 +250,12 @@ def report_page():
 # ---------------------------------------------------------------- 홈
 def home_page(n_files, n_faq, zkb, n_cards):
     cbt, sim = CFG["cbt_url"], CFG["sim_url"]
-    body = f"""<section class="hero"><div class="wrap">
+    covers = """<div class="covers">
+<img src="assets/cover_vol1.png" alt="2027 사무자동화산업기사 1권 필기 앞표지" width="420" height="588">
+<img src="assets/cover_vol2.png" alt="2027 사무자동화산업기사 2권 실기 앞표지" width="420" height="588">
+</div>
+""" if SHOW_COVERS else ""
+    body = f"""<section class="hero"><div class="wrap{'' if SHOW_COVERS else ' nocover'}">
 <div>
 <p class="eyebrow">Industrial Engineer Office Automation · 2027</p>
 <h1>사무자동화산업기사</h1>
@@ -264,11 +270,7 @@ def home_page(n_files, n_faq, zkb, n_cards):
 <a class="pill black" href="errata/"><span class="k">정오</span>정오표<span class="r">판·쇄별</span></a>
 </div>
 </div>
-<div class="covers">
-<img src="assets/cover_vol1.png" alt="2027 사무자동화산업기사 1권 필기 앞표지" width="420" height="588">
-<img src="assets/cover_vol2.png" alt="2027 사무자동화산업기사 2권 실기 앞표지" width="420" height="588">
-</div>
-</div></section>
+{covers}</div></section>
 <main><div class="wrap">
 <section class="sec">
 <div class="sec-h"><span class="no">01</span><h2>바로 가기</h2></div>
@@ -298,7 +300,10 @@ def assets():
     import qrcode
     a = os.path.join(SITE, "assets")
     os.makedirs(a, exist_ok=True)
-    for vol, src in ((1, "사무자동화산업기사_1권필기_앞표지_preview.png"), (2, "사무자동화산업기사_2권실기_앞표지_preview.png")):
+    for vol in (1, 2):   # 표지를 숨기면 공개 폴더에서도 뺀다(원본은 90_자산/표지)
+        if not SHOW_COVERS and os.path.exists(os.path.join(a, f"cover_vol{vol}.png")):
+            os.remove(os.path.join(a, f"cover_vol{vol}.png"))
+    for vol, src in (((1, "사무자동화산업기사_1권필기_앞표지_preview.png"), (2, "사무자동화산업기사_2권실기_앞표지_preview.png")) if SHOW_COVERS else ()):
         im = Image.open(os.path.join(ASSET, "표지", src)).convert("RGB")
         im = im.resize((420, round(im.height * 420 / im.width)), Image.LANCZOS)
         im.save(os.path.join(a, f"cover_vol{vol}.png"), optimize=True)

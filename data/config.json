@@ -1,9 +1,10 @@
 {
-  "_note": "base_url 은 교재에 인쇄되는 고정 주소다. report_url 은 오류 제보 버튼의 목적지로, 구글 폼을 만들면 그 주소로 바꾼다.",
+  "_note": "base_url 은 교재에 인쇄되는 고정 주소다. report_url 은 오류 제보 버튼의 목적지로, 구글 폼을 만들면 그 주소로 바꾼다. show_covers 를 true 로 바꾸고 다시 만들면 첫 화면 표지 그림이 돌아온다(12/31 교재 출간 전이라 숨김).",
   "base_url": "https://sumilee-phd.github.io/OA/",
   "cbt_url": "https://sumilee-phd.github.io/OA-cbt/",
   "sim_url": "https://sumilee-phd.github.io/OA-sim/",
   "zip_name": "사무자동화산업기사_실습파일_45개.zip",
   "report_url": "https://github.com/sumilee-phd/OA/issues/new?template=errata.yml",
-  "report_label": "GitHub 계정 필요"
+  "report_label": "GitHub 계정 필요",
+  "show_covers": false
 }
