@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""사무자동화산업기사 교재 지원 페이지 생성기(2026-11-12).
+"""사무자동화산업기사 학습 페이지 생성기(2026-11-12).
 
 python tools/build_site.py
   1) 90_자산/실습파일/ 의 45개 파일을 files/ 아래로 복사하고 크기·SHA-256 앞 8자리를 계산한다.
@@ -65,13 +65,13 @@ def page(rel, title, body, desc, head=""):
 </head>
 <body>
 <header class="top"><div class="wrap">
-<a class="brand" href="{up}">사무자동화산업기사 <span class="tag">교재 지원</span></a>
-<nav class="nav" aria-label="교재 지원 메뉴">{nav}</nav>
+<a class="brand" href="{up}">사무자동화산업기사</a>
+<nav class="nav" aria-label="사이트 메뉴">{nav}</nav>
 </div></header>
 {body}
 <footer class="foot"><div class="wrap">
-<img src="{up}assets/qr_home.png" alt="교재 지원 페이지 QR 코드">
-<div><b>『2027 사무자동화산업기사』 교재 지원 페이지</b><br>이수미 지음 · 1권 필기 · 2권 실기<br>
+<img src="{up}assets/qr_home.png" alt="이 페이지 주소 QR 코드">
+<div><b>『2027 사무자동화산업기사』</b><br>이수미 지음 · 1권 필기 · 2권 실기<br>
 주소 <span class="num">{E(BASE)}</span><br>
 필기 CBT·실기 시뮬레이터의 문항과 과제는 현행 출제기준의 세세항목에 맞춰 구성했습니다. 시험 문항을 복원한 자료는 제공하지 않습니다.</div>
 </div></footer>
@@ -161,7 +161,7 @@ def files_page(rows, zname, zkb):
 <div class="box key"><span class="lab">확인값 보는 법</span><p>Windows PowerShell에서 <code>Get-FileHash 파일명</code> 을 실행해 결과의 앞 8자리를 위 표와 비교합니다. 2권 부록의 시작·완성 파일 목록과 같은 값입니다.</p></div>
 </section>
 </div></main>"""
-    return page("files/", "실습 파일 · 사무자동화산업기사 교재 지원", body, "2권 실기 시작·완성 파일, 출력 견본, 모의평가 4세트 파일 내려받기")
+    return page("files/", "실습 파일 · 사무자동화산업기사", body, "2권 실기 시작·완성 파일, 출력 견본, 모의평가 4세트 파일 내려받기")
 
 
 # ---------------------------------------------------------------- 정오표
@@ -181,7 +181,7 @@ def errata_page():
 <div class="page-intro">교재 본문, 필기 CBT, 실기 시뮬레이터에서 확인된 오류와 바른 내용을 판·쇄별로 적습니다. 오류를 발견하면 <a href="../report/">오류 제보</a>로 알려 주십시오. 반영된 제보는 이 표에 반영일과 함께 올립니다.</div>
 {"".join(secs)}
 </div></main>"""
-    return page("errata/", "정오표 · 사무자동화산업기사 교재 지원", body, "1권 필기·2권 실기·웹앱 정오표")
+    return page("errata/", "정오표 · 사무자동화산업기사", body, "1권 필기·2권 실기·웹앱 정오표")
 
 
 # ---------------------------------------------------------------- FAQ
@@ -202,7 +202,7 @@ def faq_page():
 {"".join(out)}
 </div></main>"""
     print("FAQ", n, "문항")
-    return page("faq/", "자주 묻는 질문 · 사무자동화산업기사 교재 지원", body, "사무자동화산업기사 시험 형식·실기 출력·실격 항목·연습 환경 FAQ"), n
+    return page("faq/", "자주 묻는 질문 · 사무자동화산업기사", body, "사무자동화산업기사 시험 형식·실기 출력·실격 항목·연습 환경 FAQ"), n
 
 
 # ---------------------------------------------------------------- 영상
@@ -219,7 +219,7 @@ def videos_page():
 <div class="page-intro">교재의 장·절 번호와 같은 제목으로 영상을 올립니다. 영상 한 편은 본문 한 절에 대응합니다.</div>
 <section class="sec"><div class="sec-h"><span class="no">01</span><h2>영상 목록</h2></div>{inner}</section>
 </div></main>"""
-    return page("videos/", "영상 · 사무자동화산업기사 교재 지원", body, "교재 장·절별 영상 목록")
+    return page("videos/", "영상 · 사무자동화산업기사", body, "교재 장·절별 영상 목록")
 
 
 # ---------------------------------------------------------------- 오류 제보
@@ -243,7 +243,7 @@ def report_page():
 </ul></div>
 </section>
 </div></main>"""
-    return page("report/", "오류 제보 · 사무자동화산업기사 교재 지원", body, "교재·필기 CBT·실기 시뮬레이터 오류 제보")
+    return page("report/", "오류 제보 · 사무자동화산업기사", body, "교재·필기 CBT·실기 시뮬레이터 오류 제보")
 
 
 # ---------------------------------------------------------------- 홈
@@ -253,7 +253,6 @@ def home_page(n_files, n_faq, zkb, n_cards):
 <div>
 <p class="eyebrow">Industrial Engineer Office Automation · 2027</p>
 <h1>사무자동화산업기사</h1>
-<span class="vol">교재 지원</span><br>
 <span class="slogan"><span>1권 필기 · 2권 실기 · 출제기준 2026–2028</span></span>
 <p class="lead">『2027 사무자동화산업기사』의 공부 방법, 따라 치기, 실습 파일, 정오표, {'영상, ' if VIDEOS else ''}자주 묻는 질문을 한곳에 모았습니다. 필기 CBT와 실기 시뮬레이터는 로그인 없이 무료로 씁니다.</p>
 <div class="pills">
@@ -290,7 +289,7 @@ def home_page(n_files, n_faq, zkb, n_cards):
 <div class="box key"><span class="lab">주소</span><p>이 페이지의 주소 <span class="num">{E(BASE)}</span>는 교재에 인쇄되는 고정 주소입니다. 교재의 QR 코드는 이 주소로 연결됩니다.</p></div>
 </section>
 </div></main>"""
-    return page("", "사무자동화산업기사 교재 지원", body, "2027 사무자동화산업기사 1권 필기·2권 실기 교재 지원: 공부 방법, 따라 치기, 실습 파일, 정오표, FAQ, "
+    return page("", "사무자동화산업기사", body, "2027 사무자동화산업기사 1권 필기·2권 실기: 공부 방법, 따라 치기, 실습 파일, 정오표, FAQ, "
                 + ("영상, " if VIDEOS else "") + "오류 제보, 필기 CBT, 실기 시뮬레이터")
 
 

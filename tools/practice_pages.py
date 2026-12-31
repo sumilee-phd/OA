@@ -206,7 +206,7 @@ def study_page(page, band, cfg):
 {embed('study-data', data)}
 <script src="{asset('practice.js')}"></script>
 <script src="{asset('study.js')}"></script>"""
-    return page("study/", "공부 방법 - 사무자동화산업기사 교재 지원", body,
+    return page("study/", "공부 방법 - 사무자동화산업기사", body,
                 "사무자동화산업기사 필기·실기 공부 방법: 3시간, 1일, 3일, 7일, 한 달 코스와 15~120분 학습 묶음, 2027년 시험 일정",
                 head=f'<link rel="stylesheet" href="{asset("practice.css")}">')
 
@@ -222,6 +222,6 @@ def type_page(page, band):
 {embed('type-data', dict(sets=sets))}
 <script src="{asset('practice.js')}"></script>
 <script src="{asset('type.js')}"></script>"""
-    return page("type/", "따라 치기 - 사무자동화산업기사 교재 지원", body,
+    return page("type/", "따라 치기 - 사무자동화산업기사", body,
                 f"사무자동화산업기사 용어·함수·SQL·단축키 카드 {n}장 따라 치기: 보고 치기, 가리고 치기, 틀린 카드 다시 치기",
                 head=f'<link rel="stylesheet" href="{asset("practice.css")}">'), n

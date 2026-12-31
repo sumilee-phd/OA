@@ -1,5 +1,5 @@
 {
-  "_note": "교재 지원 페이지 FAQ. 답은 교재 원고의 사실만 쓰고 근거 절을 ref 에 적는다. 수정 뒤 python tools/build_site.py 로 다시 만든다.",
+  "_note": "학습 페이지 FAQ. 답은 교재 원고의 사실만 쓰고 근거 절을 ref 에 적는다. 수정 뒤 python tools/build_site.py 로 다시 만든다.",
   "categories": [
     {
       "title": "시험 형식과 합격 기준",
