@@ -31,6 +31,19 @@ import practice_pages  # noqa: E402
 
 CFG = json.load(io.open(os.path.join(SITE, "data", "config.json"), encoding="utf-8"))
 SHOW_COVERS = CFG.get("show_covers", True)   # 12/31 교재 출간 전 집중학습용으로 첫 화면 표지 숨김(config.json 에서 true 로 바꾸면 복원)
+SHOW_VOLUMES = CFG.get("show_volumes", True)   # 1/1 교재 출간 전이라 화면의 1권·2권 표현 숨김(config.json 에서 true 로 바꾸면 복원)
+
+
+def hide_volumes(text):
+    """화면 글에서 권 번호를 뺀다. 원고와 data/ 는 그대로 둔다."""
+    if SHOW_VOLUMES:
+        return text
+    text = text.replace("권(1권 필기·2권 실기)", "구분(필기·실기)")
+    text = re.sub(r"1권의 ", "필기 ", text)
+    text = re.sub(r"2권의 ", "실기 ", text)
+    return re.sub(r"(?<![0-9])[12]권 ", "", text)
+
+
 BASE = CFG["base_url"].rstrip("/") + "/"
 E = html.escape
 # 영상 메뉴·소개 문구는 공개된 영상이 있을 때만 넣는다(2026-12-10 결정: 인쇄물에 영상을 약속하지 않음).
@@ -328,6 +341,7 @@ def main():
     pages["type/"], n_cards = practice_pages.type_page(page, band)
     pages[""] = home_page(len(rows), n_faq, zkb, n_cards)
     for rel, text in pages.items():
+        text = hide_volumes(text)
         d = os.path.join(SITE, rel)
         os.makedirs(d, exist_ok=True)
         io.open(os.path.join(d, "index.html"), "w", encoding="utf-8", newline="\n").write(text)

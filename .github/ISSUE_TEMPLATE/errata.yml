@@ -8,8 +8,8 @@ body:
     attributes:
       label: 대상
       options:
-        - 1권 필기
-        - 2권 실기
+        - 필기
+        - 실기
         - 실습 파일
         - 필기 CBT
         - 실기 시뮬레이터
@@ -20,7 +20,7 @@ body:
     attributes:
       label: 쪽 번호와 위치
       description: 절 번호, 표·그림 번호, 문항 번호, 단계 번호
-      placeholder: 예) 2권 85쪽, 15.3절 표 15-12, 3행
+      placeholder: 예) 실기 85쪽, 15.3절 표 15-12, 3행
     validations:
       required: true
   - type: textarea
